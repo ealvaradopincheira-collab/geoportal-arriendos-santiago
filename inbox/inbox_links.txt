@@ -1,0 +1,5 @@
+# Inbox manual de links (Canal C)
+# Pega una URL por línea. Opcionalmente puedes agregar campos separados por |:
+# URL | arriendo | ggcc | comuna | direccion | notas | fotos_separadas_por_punto_y_coma
+# Ejemplo:
+# https://www.portalinmobiliario.com/MLC-123456 | $550.000 | $125.000 | Ñuñoa | Av. Irarrázaval 3100 | 2D 2B con estacionamiento, acepta gato | https://ejemplo.cl/foto1.jpg;https://ejemplo.cl/foto2.jpg

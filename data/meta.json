@@ -1,0 +1,52 @@
+{
+  "fecha_actualizacion": "2026-12-01",
+  "uf_clp": 38500.0,
+  "radio_metro_ideal_m": 800.0,
+  "radio_metro_max_m": 1050.0,
+  "factor_peatonal": 1.25,
+  "destinos_trabajo": [
+    {
+      "nombre": "Trabajo Providencia (Guardia Vieja)",
+      "lat": -33.42261,
+      "lon": -70.61117,
+      "metro_ref": "Pedro de Valdivia (L1) / Los Leones (L1-L6)"
+    },
+    {
+      "nombre": "Trabajo La Reina (Pepe Vila)",
+      "lat": -33.45133,
+      "lon": -70.55125,
+      "metro_ref": "Fernando Castillo Velasco (L3)"
+    }
+  ],
+  "total_activos": 55,
+  "conteos_por_tipo": {
+    "departamento": 52,
+    "casa": 3
+  },
+  "perfiles": {
+    "departamento": {
+      "activo": true,
+      "etiqueta": "Departamentos",
+      "presupuesto_objetivo": 700000,
+      "presupuesto_techo": 740000,
+      "dormitorios_min": 2,
+      "comunas": [
+        "Ñuñoa",
+        "Santiago"
+      ],
+      "activos": 52
+    },
+    "casa": {
+      "activo": true,
+      "etiqueta": "Casas",
+      "presupuesto_objetivo": 800000,
+      "presupuesto_techo": 850000,
+      "dormitorios_min": 2,
+      "comunas": [
+        "Ñuñoa",
+        "Santiago"
+      ],
+      "activos": 3
+    }
+  }
+}

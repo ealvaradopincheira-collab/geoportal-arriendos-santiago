@@ -1,0 +1,210 @@
+{
+  "type": "FeatureCollection",
+  "name": "paraderos_red_providencia_la_reina",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Irarrázaval / Vicuña Mackenna",
+        "eje": "Av. Irarrázaval",
+        "recorridos": "403, 505, 513, 514, 210, 422",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.63102, -33.45186] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Irarrázaval / Salvador",
+        "eje": "Av. Irarrázaval",
+        "recorridos": "227, 403, 504, 505, 513, 514",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.62061, -33.45343] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Irarrázaval / Pedro de Valdivia",
+        "eje": "Av. Irarrázaval / P. de Valdivia",
+        "recorridos": "103, 117, 227, 403, 505, 513, 514",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.60497, -33.45410] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Plaza Ñuñoa / Jorge Washington",
+        "eje": "Av. Irarrázaval",
+        "recorridos": "227, 403, 505, 513, 514, D03",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.59417, -33.45534] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Irarrázaval / Ramón Cruz (Villa Frei)",
+        "eje": "Av. Irarrázaval",
+        "recorridos": "227, 403, 505, 513, 514, D02",
+        "destinos": "Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.58151, -33.45471] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Plaza Egaña / Av. Ossa",
+        "eje": "Av. Ossa / Av. Larraín",
+        "recorridos": "212, 225, 403, 412, 422, 505, 513, 514, D02, D08",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.57088, -33.45343] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pedro de Valdivia / Sucre",
+        "eje": "Av. Pedro de Valdivia",
+        "recorridos": "103, 117",
+        "destinos": "Guardia Vieja (Providencia)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.60566, -33.44874] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Pedro de Valdivia / Av. Grecia",
+        "eje": "Av. Pedro de Valdivia",
+        "recorridos": "103, 117, 506, 507, 510",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.60624, -33.46234] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Salvador / Sucre (Barrio Italia)",
+        "eje": "Av. Salvador",
+        "recorridos": "504, 505, 513, 514",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.62156, -33.45031] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Santa Isabel / Av. Italia",
+        "eje": "Av. Santa Isabel",
+        "recorridos": "504, 505, 514, D03",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Providencia"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.62511, -33.44622] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Santa Isabel / Vicuña Mackenna",
+        "eje": "Av. Santa Isabel / V. Mackenna",
+        "recorridos": "210, 210v, 213e, 504, 505, 513, 514",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Santiago"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.63221, -33.44740] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Santa Isabel / Portugal",
+        "eje": "Av. Santa Isabel",
+        "recorridos": "504, 505, 513, 514",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Santiago"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.63527, -33.44818] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Parque Bustamante / Marín",
+        "eje": "Av. Vicuña Mackenna",
+        "recorridos": "210, 210v, 213e, 405, 406",
+        "destinos": "Guardia Vieja (Providencia)",
+        "comuna": "Providencia"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.63293, -33.44543] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Vicuña Mackenna / Ñuble",
+        "eje": "Av. Vicuña Mackenna",
+        "recorridos": "210, 210v, 213e, 506, 510",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.62650, -33.46743] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Bilbao / Pedro de Valdivia",
+        "eje": "Av. Francisco Bilbao / P. de Valdivia",
+        "recorridos": "103, 117, 503, 518",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Providencia"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.60747, -33.43837] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Simón Bolívar / Av. Ossa",
+        "eje": "Av. Ossa / Simón Bolívar",
+        "recorridos": "212, 225, 412, 422, D08",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.57169, -33.44800] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Av. Matta / Santa Rosa",
+        "eje": "Av. Manuel Antonio Matta",
+        "recorridos": "506, 506e, 507, 510, 516",
+        "destinos": "Pepe Vila (La Reina)",
+        "comuna": "Santiago"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.64327, -33.45824] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Av. Grecia / Macul (J. P. Alessandri)",
+        "eje": "Av. Grecia",
+        "recorridos": "104, 106, 506, 507, 510, 516",
+        "destinos": "Guardia Vieja (Providencia) / Pepe Vila (La Reina)",
+        "comuna": "Ñuñoa"
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.59821, -33.46466] }
+    }
+  ]
+}

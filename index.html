@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geoportal Arriendos — Santiago &amp; Ñuñoa</title>
+
+    <meta name="description"
+        content="Geoportal WebGIS escalable para búsqueda de departamentos y casas en arriendo en Santiago y Ñuñoa con conectividad Metro, Red Movilidad y galerías de fotos.">
+    <meta name="keywords" content="Santiago, Ñuñoa, Arriendo, Departamentos, Casas, WebGIS, Leaflet, Geoportal">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css" />
+    <link rel="stylesheet" href="css/style.css?v=1.0.0">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo-badge">
+                    <i data-lucide="building-2"></i>
+                </div>
+                <div class="title-container">
+                    <h1>Geoportal Arriendos <span>Santiago &amp; Ñuñoa</span></h1>
+                    <p class="contract-subtitle">Departamentos &le; $700k &middot; Casas &le; $800k &middot; Guardia Vieja &amp; Pepe Vila</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="status-indicator" title="Última actualización del catálogo">
+                    <span class="dot"></span>
+                    <span id="headerUpdated">Actualizado: --</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <button class="toggle-btn" id="sidebarToggle" title="Contraer/Expandir">
+                <i data-lucide="chevron-left" id="toggleIcon"></i>
+            </button>
+
+            <nav class="sidebar-tabs">
+                <button class="tab-btn active" data-tab="tab-layers" onclick="switchTab('tab-layers', this)" title="Capas y Filtros">
+                    <i data-lucide="layers"></i>
+                    <span>Capas</span>
+                </button>
+                <button class="tab-btn" data-tab="tab-stats" onclick="switchTab('tab-stats', this)" title="Estadísticas y Ranking">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>Ranking</span>
+                </button>
+                <button class="tab-btn" data-tab="tab-info" onclick="switchTab('tab-info', this)" title="Información del Proyecto">
+                    <i data-lucide="info"></i>
+                    <span>Info</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-content">
+                <!-- TAB 1: CAPAS Y FILTROS -->
+                <div id="tab-layers" class="tab-pane active">
+                    <div class="sidebar-section">
+                        <h3>Mapa Base</h3>
+                        <div class="basemap-selector three-cols">
+                            <button type="button" class="basemap-btn active" id="btnBaseHybrid" onclick="setBaseMap('hybrid')">
+                                <i data-lucide="globe"></i> Hybrid
+                            </button>
+                            <button type="button" class="basemap-btn" id="btnBaseSat" onclick="setBaseMap('sat')">
+                                <i data-lucide="satellite"></i> Satélite
+                            </button>
+                            <button type="button" class="basemap-btn" id="btnBaseStreet" onclick="setBaseMap('street')">
+                                <i data-lucide="map"></i> Calles
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Capas Operativas</h3>
+
+                        <div class="layer-item">
+                            <div class="layer-info">
+                                <span class="layer-dot depto"></span>
+                                <div>
+                                    <span class="layer-name">Departamentos (&le; $700k)</span>
+                                    <span class="layer-sub" id="count-depto">0 activos</span>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggleDepto" checked onchange="toggleTypeLayer('departamento', this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="layer-item">
+                            <div class="layer-info">
+                                <span class="layer-dot casa"></span>
+                                <div>
+                                    <span class="layer-name">Casas (&le; $800k)</span>
+                                    <span class="layer-sub" id="count-casa">0 activas</span>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggleCasa" checked onchange="toggleTypeLayer('casa', this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="layer-item">
+                            <div class="layer-info">
+                                <span class="layer-dot metro"></span>
+                                <div>
+                                    <span class="layer-name">Metro &amp; Radios 800m/1050m</span>
+                                    <span class="layer-sub" id="count-metro">20 estaciones</span>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggleMetro" checked onchange="toggleStaticLayer('metro', this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="layer-item">
+                            <div class="layer-info">
+                                <span class="layer-dot bus"></span>
+                                <div>
+                                    <span class="layer-name">Paraderos Red Movilidad</span>
+                                    <span class="layer-sub" id="count-bus">18 paraderos</span>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggleBus" checked onchange="toggleStaticLayer('bus', this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="layer-item">
+                            <div class="layer-info">
+                                <span class="layer-dot work"></span>
+                                <div>
+                                    <span class="layer-name">Destinos Laborales</span>
+                                    <span class="layer-sub">Guardia Vieja &amp; Pepe Vila</span>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggleWork" checked onchange="toggleStaticLayer('work', this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Filtros en Tiempo Real</h3>
+
+                        <div class="filter-group">
+                            <label for="filterComuna">Comuna</label>
+                            <select id="filterComuna" class="sector-select" onchange="applyFilters()">
+                                <option value="ALL">Todas las comunas</option>
+                                <option value="Ñuñoa">Ñuñoa</option>
+                                <option value="Santiago">Santiago</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="filterGato">Política Mascota (Gato)</label>
+                            <select id="filterGato" class="sector-select" onchange="applyFilters()">
+                                <option value="ALL">Apto + Por confirmar</option>
+                                <option value="APTO">Solo Apto confirmado</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="range-header">
+                                <label for="filterBudget">Presupuesto Máximo Total</label>
+                                <span class="range-value" id="budgetValue">$850.000</span>
+                            </div>
+                            <input type="range" id="filterBudget" min="450000" max="850000" step="10000" value="850000"
+                                oninput="updateBudgetLabel(this.value)" onchange="applyFilters()">
+                        </div>
+
+                        <div class="filter-group">
+                            <div class="range-header">
+                                <label for="filterMinScore">Score Mínimo</label>
+                                <span class="range-value" id="scoreValue">0 pts</span>
+                            </div>
+                            <input type="range" id="filterMinScore" min="0" max="90" step="5" value="0"
+                                oninput="updateScoreLabel(this.value)" onchange="applyFilters()">
+                        </div>
+
+                        <div class="layer-item compact">
+                            <div class="layer-info">
+                                <span class="layer-icon-wrapper"><i data-lucide="boxes"></i></span>
+                                <div>
+                                    <span class="layer-name">Agrupar Puntos</span>
+                                    <span class="layer-sub">Clustering dinámico</span>
+                                </div>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="clusterToggle" onchange="toggleClustering(this.checked)">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: ESTADÍSTICAS Y RANKING -->
+                <div id="tab-stats" class="tab-pane">
+                    <div class="sidebar-section">
+                        <h3>Resumen Filtrado</h3>
+                        <div class="kpi-grid four-cols">
+                            <div class="kpi-mini-card">
+                                <span id="kpi-total">0</span>
+                                <label>Total</label>
+                            </div>
+                            <div class="kpi-mini-card depto">
+                                <span id="kpi-deptos">0</span>
+                                <label>Deptos</label>
+                            </div>
+                            <div class="kpi-mini-card casa">
+                                <span id="kpi-casas">0</span>
+                                <label>Casas</label>
+                            </div>
+                            <div class="kpi-mini-card avg">
+                                <span id="kpi-avg">$0</span>
+                                <label>Prom.</label>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="summaryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Top 15 Candidatos (Click para ubicar)</h3>
+                        <div id="topRankingList" class="ranking-list"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: INFORMACIÓN Y ESCALABILIDAD -->
+                <div id="tab-info" class="tab-pane">
+                    <div class="sidebar-section">
+                        <h3>Perfiles Activos</h3>
+                        <div id="profilesInfoList" class="sidebar-text"></div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Conectividad &amp; Criterios</h3>
+                        <div class="sidebar-text">
+                            <p><strong>Trabajo Providencia:</strong> Guardia Vieja &amp; Av. Providencia</p>
+                            <p><strong>Trabajo La Reina:</strong> Pepe Vila &amp; Av. Larraín</p>
+                            <p><strong>Radio Metro:</strong> 800 m ideal / 1.050 m máx / 1.400 m descarte</p>
+                            <p><strong>Mascota:</strong> 1 gato de interior (descarta solo prohibición explícita)</p>
+                            <p id="infoUfLine"><strong>UF aplicada:</strong> --</p>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>Cómo Escalar Perfiles</h3>
+                        <div class="sidebar-text">
+                            <p>Agrega nuevos tipos, comunas o presupuestos en <code>config.yaml</code> bajo <code>perfiles_busqueda</code> y vuelve a ejecutar <code>python run_pipeline.py</code>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div id="map">
+            <div class="map-legend" id="mapLegend">
+                <div class="legend-title">Simbología</div>
+                <div><span class="leg-dot" style="background:#16a34a"></span> Depto Score &ge; 80</div>
+                <div><span class="leg-dot" style="background:#2563eb"></span> Depto Score 65–79</div>
+                <div><span class="leg-dot" style="background:#d97706"></span> Depto Score &lt; 65</div>
+                <div><span class="leg-dot" style="background:#a855f7"></span> Casa (&le; $800k)</div>
+                <div><span class="leg-dot" style="background:#14b8a6"></span> Metro Tier 1 &middot; <span class="leg-dot" style="background:#38bdf8"></span> Tier 2</div>
+                <div><span class="leg-dot" style="background:#f97316"></span> Paradero Red</div>
+                <div><span class="leg-dot" style="background:#ec4899"></span> Trabajos</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- LIGHTBOX MODAL PANTALLA COMPLETA -->
+    <div id="lightboxModal" class="lightbox-modal" onclick="if(event.target===this) closeLightbox();">
+        <div class="lightbox-header">
+            <div id="lightboxTitle"></div>
+            <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="lightbox-stage">
+            <button type="button" id="lightboxPrev" class="lightbox-nav" onclick="stepLightbox(-1)">&#8249;</button>
+            <img id="lightboxImg" src="" referrerpolicy="no-referrer" alt="Foto propiedad" />
+            <button type="button" id="lightboxNext" class="lightbox-nav" onclick="stepLightbox(1)">&#8250;</button>
+        </div>
+        <div id="lightboxCounter" class="lightbox-counter"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data/bundle_data.js?v=1.0.0"></script>
+    <script src="js/app.js?v=1.0.0"></script>
+    <script>
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+    </script>
+</body>
+
+</html>

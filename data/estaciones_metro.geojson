@@ -1,0 +1,252 @@
+{
+  "type": "FeatureCollection",
+  "name": "estaciones_metro_santiago_nunoa",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Ñuñoa",
+        "lineas": "L3/L6",
+        "comuna": "Ñuñoa",
+        "tier": 1,
+        "minutos_providencia": 11,
+        "minutos_la_reina": 15
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.60497, -33.45410] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Plaza Egaña",
+        "lineas": "L3/L4",
+        "comuna": "Ñuñoa",
+        "tier": 1,
+        "minutos_providencia": 18,
+        "minutos_la_reina": 8
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.57088, -33.45343] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Irarrázaval",
+        "lineas": "L3/L5",
+        "comuna": "Ñuñoa",
+        "tier": 1,
+        "minutos_providencia": 16,
+        "minutos_la_reina": 20
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.62912, -33.45230] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Monseñor Eyzaguirre",
+        "lineas": "L3",
+        "comuna": "Ñuñoa",
+        "tier": 2,
+        "minutos_providencia": 14,
+        "minutos_la_reina": 17
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.61357, -33.45311] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Chile España",
+        "lineas": "L3",
+        "comuna": "Ñuñoa",
+        "tier": 2,
+        "minutos_providencia": 14,
+        "minutos_la_reina": 13
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.59836, -33.45483] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Villa Frei",
+        "lineas": "L3",
+        "comuna": "Ñuñoa",
+        "tier": 2,
+        "minutos_providencia": 16,
+        "minutos_la_reina": 11
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.58016, -33.45464] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Inés de Suárez",
+        "lineas": "L6",
+        "comuna": "Providencia",
+        "tier": 2,
+        "minutos_providencia": 9,
+        "minutos_la_reina": 19
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.60747, -33.43837] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Estadio Nacional",
+        "lineas": "L6",
+        "comuna": "Ñuñoa",
+        "tier": 2,
+        "minutos_providencia": 13,
+        "minutos_la_reina": 19
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.60624, -33.46234] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Ñuble",
+        "lineas": "L5/L6",
+        "comuna": "Ñuñoa",
+        "tier": 2,
+        "minutos_providencia": 16,
+        "minutos_la_reina": 22
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.62650, -33.46743] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Parque Bustamante",
+        "lineas": "L5",
+        "comuna": "Providencia",
+        "tier": 2,
+        "minutos_providencia": 11,
+        "minutos_la_reina": 22
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.63098, -33.44434] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Baquedano",
+        "lineas": "L1/L5",
+        "comuna": "Providencia",
+        "tier": 2,
+        "minutos_providencia": 9,
+        "minutos_la_reina": 24
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.63443, -33.43694] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Santa Isabel",
+        "lineas": "L5",
+        "comuna": "Providencia",
+        "tier": 2,
+        "minutos_providencia": 13,
+        "minutos_la_reina": 21
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.63029, -33.44712] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Simón Bolívar",
+        "lineas": "L4",
+        "comuna": "Ñuñoa",
+        "tier": 2,
+        "minutos_providencia": 18,
+        "minutos_la_reina": 12
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.57152, -33.44799] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Matta",
+        "lineas": "L3",
+        "comuna": "Santiago",
+        "tier": 3,
+        "minutos_providencia": 19,
+        "minutos_la_reina": 22
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.64327, -33.45824] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Parque Almagro",
+        "lineas": "L3",
+        "comuna": "Santiago",
+        "tier": 3,
+        "minutos_providencia": 21,
+        "minutos_la_reina": 24
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.65035, -33.45187] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Universidad Católica",
+        "lineas": "L1",
+        "comuna": "Santiago",
+        "tier": 3,
+        "minutos_providencia": 11,
+        "minutos_la_reina": 26
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.64045, -33.44021] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Santa Lucía",
+        "lineas": "L1",
+        "comuna": "Santiago",
+        "tier": 3,
+        "minutos_providencia": 13,
+        "minutos_la_reina": 28
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.64618, -33.44290] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Bellas Artes",
+        "lineas": "L5",
+        "comuna": "Santiago",
+        "tier": 3,
+        "minutos_providencia": 14,
+        "minutos_la_reina": 27
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.64339, -33.43652] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Parque O'Higgins",
+        "lineas": "L2",
+        "comuna": "Santiago",
+        "tier": 3,
+        "minutos_providencia": 21,
+        "minutos_la_reina": 29
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.65690, -33.46041] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Toesca",
+        "lineas": "L2",
+        "comuna": "Santiago",
+        "tier": 3,
+        "minutos_providencia": 19,
+        "minutos_la_reina": 28
+      },
+      "geometry": { "type": "Point", "coordinates": [-70.65893, -33.45290] }
+    }
+  ]
+}

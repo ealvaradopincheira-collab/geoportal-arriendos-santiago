@@ -1,0 +1,21 @@
+# Bases de datos, cachés locales y archivos generados localmente
+data/departamentos.db
+data/demo.db
+data/demo_media/
+data/media/
+data/uf_cache.json
+
+# Salidas locales pesadas en la raíz (Excel, reportes, mapas autocontenidos)
+/outputs/
+
+# Python / Pytest
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+
+# Buzón local privado
+inbox/emails/*.eml
+inbox/fotos/*
+!inbox/fotos/.gitkeep
+!inbox/emails/.gitkeep

@@ -1,0 +1,110 @@
+operacion: arriendo
+presupuesto_total_objetivo: 700000
+presupuesto_total_techo_negociable: 740000
+uf_fallback_clp: 38500
+
+ggcc_estimado_por_comuna:
+  Ñuñoa: 130000
+  Santiago: 115000
+  default: 125000
+
+costo_estacionamiento_opcional_clp: 70000
+
+dormitorios_min: 2
+estacionamiento_min: 1
+mascota: gato
+
+radio_metro_ideal_m: 800
+radio_metro_max_m: 1050
+radio_metro_descarte_m: 1400
+radio_paradero_bonus_m: 350
+factor_peatonal: 1.25
+
+destinos_trabajo:
+  - nombre: "Trabajo Providencia (Guardia Vieja)"
+    lat: -33.42261
+    lon: -70.61117
+    metro_ref: "Pedro de Valdivia (L1) / Los Leones (L1-L6)"
+  - nombre: "Trabajo La Reina (Pepe Vila)"
+    lat: -33.45133
+    lon: -70.55125
+    metro_ref: "Fernando Castillo Velasco (L3)"
+
+perfiles_busqueda:
+  departamento:
+    activo: true
+    etiqueta: "Departamentos"
+    presupuesto_total_objetivo: 700000
+    presupuesto_total_techo_negociable: 740000
+    precio_max_busqueda_clp: 640000
+    dormitorios_min: 2
+    estacionamiento_min: 1
+    max_detalles_pi_por_comuna: 20
+    ggcc_estimado_por_comuna:
+      Ñuñoa: 130000
+      Santiago: 115000
+      default: 125000
+    comunas: ["Ñuñoa", "Santiago"]
+  casa:
+    activo: true
+    etiqueta: "Casas"
+    presupuesto_total_objetivo: 800000
+    presupuesto_total_techo_negociable: 850000
+    precio_max_busqueda_clp: 820000
+    dormitorios_min: 2
+    estacionamiento_min: 1
+    max_detalles_pi_por_comuna: 15
+    ggcc_estimado_por_comuna:
+      Ñuñoa: 0
+      Santiago: 0
+      default: 0
+    comunas: ["Ñuñoa", "Santiago"]
+
+pesos_scoring:
+  presupuesto: 35
+  metro: 30
+  gato: 15
+  habitabilidad: 10
+  comercial: 10
+
+portales_live:
+  habilitado: true
+  precio_max_busqueda_clp: 640000
+  comunas: ["Ñuñoa", "Santiago"]
+  max_detalles_pi_por_comuna: 20
+  delay_segundos: 0.35
+
+media:
+  descargar_locales: false
+  max_fotos_por_aviso: 6
+  ancho_max_px: 800
+  calidad_jpeg: 80
+  embed_base64_default: false
+
+imap:
+  host_env: IMAP_HOST
+  user_env: IMAP_USER
+  password_env: IMAP_PASSWORD
+  folder_env: IMAP_FOLDER
+  default_host: imap.gmail.com
+  default_folder: INBOX
+  max_emails: 100
+
+rutas:
+  estaciones_geojson: data/estaciones_metro.geojson
+  paraderos_geojson: data/paraderos_red.geojson
+  geoportal_propiedades: data/propiedades.geojson
+  geoportal_meta: data/meta.json
+  geoportal_bundle_js: data/bundle_data.js
+  uf_cache: data/uf_cache.json
+  db_path: data/departamentos.db
+  demo_db_path: data/demo.db
+  demo_listings: data/demo_listings.json
+  media_dir: data/media
+  demo_media_dir: data/demo_media
+  inbox_fotos_dir: inbox/fotos
+  manual_inbox: inbox/inbox_links.txt
+  emails_dir: inbox/emails
+  inbox_dir: inbox
+  outputs_dir: outputs
+  demo_outputs_dir: outputs/demo
